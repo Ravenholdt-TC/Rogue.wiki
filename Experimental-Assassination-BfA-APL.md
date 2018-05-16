@@ -41,4 +41,5 @@ actions.rupture_cycle+=/blindside,if=combo_points.deficit>=1
 actions.rupture_cycle+=/mutilate,if=combo_points.deficit>=2
 
 actions.subterfuge_cycle=vanish,if=energy>=45&!stealthed.rogue
-actions.subterfuge_cycle+=/garrote```
+actions.subterfuge_cycle+=/garrote
+```
