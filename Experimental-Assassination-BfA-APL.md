@@ -53,7 +53,7 @@ actions.subterfuge_cycle=vanish,if=energy>=45&!stealthed.rogue
 actions.subterfuge_cycle+=/garrote
 
 #################################################
-# Gear and stats can be found below
+# Gear and stats for 120 level character can be found below
 main_hand=8.0_raid__uldir__boss_6__agi_dagger,id=160684,ilevel=330
 off_hand=8.0_raid__uldir__boss_6__agi_dagger,id=160684,ilevel=330
 
