@@ -51,3 +51,17 @@ actions.rupture_cycle+=/mutilate,if=combo_points.deficit>=2
 
 actions.subterfuge_cycle=vanish,if=energy>=45&!stealthed.rogue
 actions.subterfuge_cycle+=/garrote
+
+#################################################
+# Gear and stats can be found below
+main_hand=8.0_raid__uldir__boss_6__agi_dagger,id=160684,ilevel=330
+off_hand=8.0_raid__uldir__boss_6__agi_dagger,id=160684,ilevel=330
+
+# Gear Summary
+# gear_ilvl=330.00
+gear_agility=3375
+gear_stamina=296
+gear_crit_rating=657
+gear_haste_rating=710
+gear_mastery_rating=883
+gear_versatility_rating=733
