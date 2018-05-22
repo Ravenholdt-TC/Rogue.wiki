@@ -1,5 +1,102 @@
-Current BfA-Dev Default APL
-===========================
+WIP APL for BfA
+---------------
+
+```
+# Executed before combat begins. Accepts non-harmful actions only.
+actions.precombat=flask
+actions.precombat+=/augmentation
+actions.precombat+=/food
+# Snapshot raid buffed stats before combat begins and pre-potting is done.
+actions.precombat+=/snapshot_stats
+# Defined variables that don't change during the fight.
+actions.precombat+=/variable,name=stealth_threshold,value=60+talent.vigor.enabled*35+talent.master_of_shadows.enabled*10
+actions.precombat+=/variable,name=shd_fractional,value=1.725+0.725*talent.enveloping_shadows.enabled
+actions.precombat+=/stealth
+actions.precombat+=/marked_for_death,precombat=1
+actions.precombat+=/potion
+
+# Executed every time the actor is available.
+actions=call_action_list,name=cds
+# Run fully switches to the Stealthed Rotation (by doing so, it forces pooling if nothing is available).
+actions+=/run_action_list,name=stealthed,if=stealthed.all
+# Apply Nightblade at 2+ CP during the first 10 seconds, after that 4+ CP if it expires within the next GCD or is not up
+actions+=/nightblade,if=target.time_to_die>6&remains<gcd.max&combo_points>=4-(time<10)*2
+actions+=/call_action_list,name=stealth_als,if=talent.dark_shadow.enabled&combo_points.deficit>=2+buff.shadow_blades.up&(dot.nightblade.remains>4+talent.subterfuge.enabled|cooldown.shadow_dance.charges_fractional>=1.9&(!equipped.denial_of_the_halfgiants|time>10))
+actions+=/call_action_list,name=stealth_als,if=!talent.dark_shadow.enabled&(combo_points.deficit>=2+buff.shadow_blades.up|cooldown.shadow_dance.charges_fractional>=1.9+talent.enveloping_shadows.enabled)
+# Finish at 4+ without DS, 5+ with DS (outside stealth)
+actions+=/call_action_list,name=finish,if=combo_points>=4+talent.deeper_stratagem.enabled|target.time_to_die<=1&combo_points>=3
+# Wait for Shadow Techniques proc if you are at 5 CP, 30+ energy missing and the proc will happen within the next second (DS, out of stealth, no Blades)
+actions+=/wait,sec=time_to_sht.5,if=combo_points=5&time_to_sht.5<=1&energy.deficit>=30&!buff.shadow_blades.up
+# Use a builder when reaching the energy threshold
+actions+=/call_action_list,name=build,if=energy.deficit<=variable.stealth_threshold
+# Lowest priority in all of the APL because it causes a GCD
+actions+=/arcane_pulse
+
+# Cooldowns
+actions.cds=potion,if=buff.bloodlust.react|target.time_to_die<=60|(buff.vanish.up&(buff.shadow_blades.up|cooldown.shadow_blades.remains<=30))
+actions.cds+=/blood_fury,if=stealthed.rogue
+actions.cds+=/berserking,if=stealthed.rogue
+actions.cds+=/arcane_torrent,if=energy.deficit>70
+actions.cds+=/lights_judgment,if=stealthed.rogue
+actions.cds+=/symbols_of_death
+actions.cds+=/marked_for_death,target_if=min:target.time_to_die,if=target.time_to_die<combo_points.deficit
+actions.cds+=/marked_for_death,if=raid_event.adds.in>40&!stealthed.all&combo_points.deficit>=cp_max_spend
+actions.cds+=/shadow_blades,if=(time>10&combo_points.deficit>=2+stealthed.all)|(time<10&(!talent.marked_for_death.enabled|combo_points.deficit>=3|dot.nightblade.ticking))
+actions.cds+=/shuriken_tornado,if=spell_targets>=3&dot.nightblade.ticking&buff.symbols_of_death.up&(!talent.dark_shadow.enabled|buff.shadow_dance.up)
+actions.cds+=/vanish,if=target.time_to_die<=7
+actions.cds+=/shadow_dance,if=!buff.shadow_dance.up&target.time_to_die<=4+talent.subterfuge.enabled
+
+# Stealth Action List Starter - Should we consider using a stealth cooldown?
+actions.stealth_als=call_action_list,name=stealth_cds,if=energy.deficit<=variable.stealth_threshold
+actions.stealth_als+=/call_action_list,name=stealth_cds,if=spell_targets.shuriken_storm>=4
+actions.stealth_als+=/call_action_list,name=stealth_cds,if=(cooldown.shadowmeld.up&!cooldown.vanish.up&cooldown.shadow_dance.charges<=1)
+actions.stealth_als+=/call_action_list,name=stealth_cds,if=target.time_to_die<12*cooldown.shadow_dance.charges_fractional
+
+# Stealth Cooldowns - What Stealth Cooldowns do we consider?
+actions.stealth_cds=vanish,if=cooldown.shadow_dance.charges_fractional<variable.shd_fractional
+actions.stealth_cds+=/shadow_dance,if=dot.nightblade.remains>=5&charges_fractional>=variable.shd_fractional|target.time_to_die<cooldown.symbols_of_death.remains
+actions.stealth_cds+=/pool_resource,for_next=1,extra_amount=40
+actions.stealth_cds+=/shadowmeld,if=energy>=40&energy.deficit>=10
+actions.stealth_cds+=/shadow_dance,if=combo_points.deficit>=2+talent.subterfuge.enabled*2&(buff.symbols_of_death.remains>=1.2|cooldown.symbols_of_death.remains>=12)
+
+# Stealthed Rotation
+# If stealth is up, we really want to use Shadowstrike to benefits from the passive bonus, even if we are at max cp (from the precombat MfD).
+actions.stealthed=shadowstrike,if=buff.stealth.up
+# Finish at 4+ CP without DS, 5+ with DS, and 6 with DS after Vanish
+actions.stealthed+=/call_action_list,name=finish,if=combo_points.deficit<=1-(talent.deeper_stratagem.enabled&buff.vanish.up)
+actions.stealthed+=/shuriken_storm,if=spell_targets.shuriken_storm>=3
+actions.stealthed+=/shadowstrike
+
+# Finishers
+actions.finish=nightblade,if=(!talent.dark_shadow.enabled|!buff.shadow_dance.up)&target.time_to_die-remains>6&remains<tick_time*2&(spell_targets.shuriken_storm<4|!buff.symbols_of_death.up)
+# NB Cycling seems to be not worth it, but is performing somewhat equally. Commented out the old line for now.
+#actions.finish+=/nightblade,cycle_targets=1,if=(!talent.dark_shadow.enabled|!buff.shadow_dance.up)&target.time_to_die-remains>12&remains<tick_time*2&(spell_targets.shuriken_storm<4|!buff.symbols_of_death.up)
+# Refresh Nightblade early if it will expire during Symbols. Do that refresh if SoD gets ready in the next 5s.
+actions.finish+=/nightblade,if=remains<cooldown.symbols_of_death.remains+10&cooldown.symbols_of_death.remains<=5+(combo_points=6)&target.time_to_die-remains>cooldown.symbols_of_death.remains+5
+actions.finish+=/eviscerate
+
+# Builders
+actions.build=shuriken_storm,if=spell_targets.shuriken_storm>=2
+actions.build+=/shuriken_toss,if=buff.sharpened_blades.stack>=19
+actions.build+=/gloomblade
+actions.build+=/backstab
+```
+
+Research Notes
+--------------
+
+Noticeable TODOs:
+- Shuriken Tornado needs to be looked at properly, esp at 3-4 targets
+- Find Weakness optimizations
+
+Notes by Mystler:
+- I have had a look at the Sharpened Blades Azerite trait and it seems to be only worth to use Shuriken Toss at 19+ stacks when not stealthed or in Dance.
+- Started a first cleanup pass towards the new Sub APL. More untangling will follow. Also, comments.
+
+Original Simple Converted Legion-Dev Default APL
+------------------------------------------------
+
+Backed this up as a reference that *might or might not* be useful for prepatch.
 
 ```
 # Executed before combat begins. Accepts non-harmful actions only.
@@ -84,10 +181,3 @@ actions.stealthed+=/shuriken_storm,if=buff.shadowmeld.down&((combo_points.defici
 actions.stealthed+=/call_action_list,name=finish,if=combo_points>=5+(talent.deeper_stratagem.enabled&buff.vanish.up)&combo_points.deficit<3+buff.shadow_blades.up-equipped.mantle_of_the_master_assassin
 actions.stealthed+=/shadowstrike
 ```
-
-Research Notes
-==============
-
-> I have had a look at the Sharpened Blades Azerite trait and it seems to be only worth to use Shuriken Toss at 19+ stacks when not stealthed or in Dance.
-
-~Mystler, May 11, 2018
