@@ -9,8 +9,9 @@ actions.precombat+=/food
 # Snapshot raid buffed stats before combat begins and pre-potting is done.
 actions.precombat+=/snapshot_stats
 # Defined variables that don't change during the fight.
+# Used to define when to use stealth CDs or builders
 actions.precombat+=/variable,name=stealth_threshold,value=60+talent.vigor.enabled*35+talent.master_of_shadows.enabled*10
-actions.precombat+=/variable,name=shd_fractional,value=1.725+0.725*talent.enveloping_shadows.enabled
+
 actions.precombat+=/stealth
 actions.precombat+=/marked_for_death,precombat=1
 actions.precombat+=/shadow_blades
@@ -47,13 +48,15 @@ actions.cds+=/shuriken_tornado,if=spell_targets>=3&dot.nightblade.ticking&buff.s
 actions.cds+=/shadow_dance,if=!buff.shadow_dance.up&target.time_to_die<=5+talent.subterfuge.enabled
 
 # Stealth Cooldowns
+# Helper Variable
+actions.stealth_cds=variable,name=capping_shd,value=cooldown.shadow_dance.charges_fractional>=1.725+0.725*talent.enveloping_shadows.enabled
 # Vanish unless we are about to cap on Dance charges. Only when Find Weakness is about to run out.
-actions.stealth_cds=vanish,if=cooldown.shadow_dance.charges_fractional<variable.shd_fractional&debuff.find_weakness.remains<1
+actions.stealth_cds+=/vanish,if=!variable.capping_shd&debuff.find_weakness.remains<1
 # Pool for Shadowmeld + Shadowstrike unless we are about to cap on Dance charges. Only when Find Weakness is about to run out.
 actions.stealth_cds+=/pool_resource,for_next=1,extra_amount=40
-actions.stealth_cds+=/shadowmeld,if=energy>=40&energy.deficit>=10&cooldown.shadow_dance.charges_fractional<variable.shd_fractional&debuff.find_weakness.remains<1
+actions.stealth_cds+=/shadowmeld,if=energy>=40&energy.deficit>=10&!variable.capping_shd&debuff.find_weakness.remains<1
 # With Dark Shadow only Dance when Nightblade will stay up. If not capping on charges, use during Symbols or if Symbols is at least 12 seconds away.
-actions.stealth_cds+=/shadow_dance,if=(!talent.dark_shadow.enabled|dot.nightblade.remains>=5+talent.subterfuge.enabled)&(charges_fractional>=variable.shd_fractional|buff.symbols_of_death.remains>=1.2|cooldown.symbols_of_death.remains>=12)
+actions.stealth_cds+=/shadow_dance,if=(!talent.dark_shadow.enabled|dot.nightblade.remains>=5+talent.subterfuge.enabled)&(variable.capping_shd|buff.symbols_of_death.remains>=1.2|cooldown.symbols_of_death.remains>=12)
 actions.stealth_cds+=/shadow_dance,if=target.time_to_die<cooldown.symbols_of_death.remains
 
 # Stealthed Rotation
