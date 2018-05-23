@@ -53,7 +53,8 @@ actions.stealth_cds=vanish,if=cooldown.shadow_dance.charges_fractional<variable.
 actions.stealth_cds+=/pool_resource,for_next=1,extra_amount=40
 actions.stealth_cds+=/shadowmeld,if=energy>=40&energy.deficit>=10&cooldown.shadow_dance.charges_fractional<variable.shd_fractional&debuff.find_weakness.remains<1
 # With Dark Shadow only Dance when Nightblade will stay up. If not capping on charges, use during Symbols or if Symbols is at least 12 seconds away.
-actions.stealth_cds+=/shadow_dance,if=(!talent.dark_shadow.enabled|dot.nightblade.remains>=5+talent.subterfuge.enabled)&(charges_fractional>=variable.shd_fractional|buff.symbols_of_death.remains>=1.2|cooldown.symbols_of_death.remains>=12)|target.time_to_die<cooldown.symbols_of_death.remains
+actions.stealth_cds+=/shadow_dance,if=(!talent.dark_shadow.enabled|dot.nightblade.remains>=5+talent.subterfuge.enabled)&(charges_fractional>=variable.shd_fractional|buff.symbols_of_death.remains>=1.2|cooldown.symbols_of_death.remains>=12)
+actions.stealth_cds+=/shadow_dance,if=target.time_to_die<cooldown.symbols_of_death.remains
 
 # Stealthed Rotation
 # If stealth is up, we really want to use Shadowstrike to benefits from the passive bonus, even if we are at max cp (from the precombat MfD).
