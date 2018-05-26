@@ -78,16 +78,16 @@ actions.finish+=/eviscerate
 
 # Builders
 actions.build=shuriken_storm,if=spell_targets.shuriken_storm>=2
-actions.build+=/shuriken_toss,if=buff.sharpened_blades.stack>=19
 actions.build+=/gloomblade
 actions.build+=/backstab
+actions.build+=/shuriken_toss,if=buff.sharpened_blades.stack>=39
 ```
 
 Research Notes
 --------------
 
 Notes by Mystler:
-- I have had a look at the Sharpened Blades Azerite trait and it seems to be only worth to use Shuriken Toss at 19+ stacks when not stealthed or in Dance.
+- After the last change to Sharpened Blades, I found it to be a loss to use at all.
 - Shuriken Tornado may need some more optimizations, especially in Multi-Target simulations.
 - Did quite a bit of refactoring and cleanup on the Sub APL. I also commented every line that I believe is not totally straightforward to read.
 
