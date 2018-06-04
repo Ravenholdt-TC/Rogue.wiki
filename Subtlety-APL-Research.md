@@ -30,7 +30,7 @@ actions+=/call_action_list,name=finish,if=combo_points>=4+talent.deeper_stratage
 # Wait for Shadow Techniques proc if you are at 5 CP, 30+ energy missing and the proc will happen within the next second (DS, out of stealth, no Blades)
 actions+=/wait,sec=time_to_sht.5,if=combo_points=5&time_to_sht.5<=1&energy.deficit>=30&!buff.shadow_blades.up
 # Use a builder when reaching the energy threshold
-actions+=/call_action_list,name=build,if=energy.deficit<=variable.stealth_threshold
+actions+=/call_action_list,name=build,if=energy.deficit<=variable.stealth_threshold-40*!(talent.alacrity.enabled|talent.shadow_focus.enabled|talent.master_of_shadows.enabled)
 # Lowest priority in all of the APL because it causes a GCD
 actions+=/arcane_pulse
 
@@ -40,7 +40,7 @@ actions.cds+=/blood_fury,if=stealthed.rogue
 actions.cds+=/berserking,if=stealthed.rogue
 actions.cds+=/arcane_torrent,if=energy.deficit>70
 actions.cds+=/lights_judgment,if=stealthed.rogue
-actions.cds+=/symbols_of_death
+actions.cds+=/symbols_of_death,if=dot.nightblade.ticking
 actions.cds+=/marked_for_death,target_if=min:target.time_to_die,if=target.time_to_die<combo_points.deficit
 actions.cds+=/marked_for_death,if=raid_event.adds.in>30&!stealthed.all&combo_points.deficit>=cp_max_spend
 actions.cds+=/shadow_blades,if=combo_points.deficit>=2+stealthed.all
