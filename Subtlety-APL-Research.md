@@ -73,6 +73,7 @@ actions.finish=nightblade,if=(!talent.dark_shadow.enabled|!buff.shadow_dance.up)
 #actions.finish+=/nightblade,cycle_targets=1,if=(!talent.dark_shadow.enabled|!buff.shadow_dance.up)&target.time_to_die-remains>12&remains<tick_time*2&(spell_targets.shuriken_storm<4|!buff.symbols_of_death.up)
 # Refresh Nightblade early if it will expire during Symbols. Do that refresh if SoD gets ready in the next 5s.
 actions.finish+=/nightblade,if=remains<cooldown.symbols_of_death.remains+10&cooldown.symbols_of_death.remains<=5+(combo_points=6)&target.time_to_die-remains>cooldown.symbols_of_death.remains+5
+actions.finish+=/secret_technique,if=buff.symbols_of_death.up
 actions.finish+=/eviscerate
 
 # Builders
