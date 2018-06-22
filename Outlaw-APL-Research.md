@@ -11,8 +11,8 @@ actions.precombat+=/snapshot_stats
 actions.precombat+=/stealth
 actions.precombat+=/potion
 actions.precombat+=/marked_for_death,if=raid_event.adds.in>40
-actions.precombat+=/roll_the_bones,if=!talent.slice_and_dice.enabled
-actions.precombat+=/slice_and_dice,if=talent.slice_and_dice.enabled
+actions.precombat+=/roll_the_bones
+actions.precombat+=/slice_and_dice
 actions.precombat+=/adrenaline_rush
 
 # Executed every time the actor is available.
