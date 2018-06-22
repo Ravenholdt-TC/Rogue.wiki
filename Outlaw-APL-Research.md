@@ -41,7 +41,7 @@ actions.cds+=/vanish,if=!stealthed.all&variable.ambush_condition
 actions.cds+=/shadowmeld,if=!stealthed.all&variable.ambush_condition
 
 # Stealth
-actions.stealth=ambush,if=variable.ambush_condition
+actions.stealth=ambush
 
 # Finishers
 actions.finish=slice_and_dice,if=buff.slice_and_dice.remains<target.time_to_die&buff.slice_and_dice.remains<(1+combo_points)*1.8
