@@ -1,4 +1,4 @@
-## Mystler's BfA APL
+## Outlaw BfA APL
 (simply based on a cleaned up and restructured Legion APL)
 
 ```
@@ -16,12 +16,12 @@ actions.precombat+=/slice_and_dice
 actions.precombat+=/adrenaline_rush
 
 # Executed every time the actor is available.
-# Reroll when Loaded Dice is up and if you have less than 2 buffs or less than 4 and no True Bearing.
-actions=variable,name=rtb_reroll,value=!talent.slice_and_dice.enabled&buff.loaded_dice.up&(rtb_buffs<2|(rtb_buffs<4&!buff.true_bearing.up))
+# Reroll for 2+ buffs with Loaded Dice up. Otherwise reroll for 2+ or Grand Melee or Ruthless Precision.
+actions=variable,name=rtb_reroll,value=rtb_buffs<2&(buff.loaded_dice.up|!buff.grand_melee.up&!buff.ruthless_precision.up)
 actions+=/variable,name=ambush_condition,value=combo_points.deficit>=2+2*(talent.ghostly_strike.enabled&cooldown.ghostly_strike.remains<1)+buff.broadside.up&energy>60&!buff.skull_and_crossbones.up
 actions+=/call_action_list,name=stealth,if=stealthed.all
 actions+=/call_action_list,name=cds
-actions+=/call_action_list,name=finish,if=combo_points>=5+talent.deeper_stratagem.enabled
+actions+=/call_action_list,name=finish,if=combo_points>=cp_max_spend
 actions+=/call_action_list,name=build
 actions+=/arcane_pulse
 
@@ -46,8 +46,8 @@ actions.stealth=ambush
 # Finishers
 actions.finish=slice_and_dice,if=buff.slice_and_dice.remains<target.time_to_die&buff.slice_and_dice.remains<(1+combo_points)*1.8
 actions.finish+=/roll_the_bones,if=(buff.roll_the_bones.remains<=3|variable.rtb_reroll)&(target.time_to_die>20|buff.roll_the_bones.remains<target.time_to_die)
-# BTE enforced by upcoming azerite trait? Keeping it commented for now
-#actions.finish=between_the_eyes,if=equipped.greenskins_waterlogged_wristcuffs&!buff.greenskins_waterlogged_wristcuffs.up
+# BTE worth being used with the boosted crit chance from Ruthless Precision
+actions.finish+=/between_the_eyes,if=buff.ruthless_precision.up
 actions.finish+=/dispatch
 
 # Builders
