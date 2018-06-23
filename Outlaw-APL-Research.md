@@ -1,5 +1,4 @@
-## Outlaw BfA APL
-(simply based on a cleaned up and restructured Legion APL)
+## Outlaw APL for BfA
 
 ```
 # Executed before combat begins. Accepts non-harmful actions only.
@@ -37,6 +36,7 @@ actions.cds+=/blade_flurry,if=spell_targets.blade_flurry>=2&!buff.blade_flurry.u
 actions.cds+=/ghostly_strike,if=combo_points.deficit>=1+buff.broadside.up
 actions.cds+=/killing_spree,if=energy.time_to_max>5|energy<15
 actions.cds+=/blade_rush
+# Using Vanish/Ambush is only a very tiny increase, so in reality, you're absolutely fine to use it as a utility spell.
 actions.cds+=/vanish,if=!stealthed.all&variable.ambush_condition
 actions.cds+=/shadowmeld,if=!stealthed.all&variable.ambush_condition
 
