@@ -67,8 +67,8 @@ actions.stealthed+=/shadowstrike
 # Finishers
 # Keep up Nightblade if it is about to run out. Do not use NB during Dance, if talented into Dark Shadow.
 actions.finish=nightblade,if=(!talent.dark_shadow.enabled|!buff.shadow_dance.up)&target.time_to_die-remains>6&remains<tick_time*2&(spell_targets.shuriken_storm<4|!buff.symbols_of_death.up)
-# NB Cycling seems to be not worth it, but is performing somewhat equally. Commented out the old line for now.
-#actions.finish+=/nightblade,cycle_targets=1,if=(!talent.dark_shadow.enabled|!buff.shadow_dance.up)&target.time_to_die-remains>12&remains<tick_time*2&(spell_targets.shuriken_storm<4|!buff.symbols_of_death.up)
+# Multidotting outside Dance on targets that will live for the duration of Nightblade with refresh during pandemic.
+actions.finish+=/nightblade,cycle_targets=1,if=spell_targets.shuriken_storm>=2&!buff.shadow_dance.up&target.time_to_die>=(5+(2*combo_points))&refreshable
 # Refresh Nightblade early if it will expire during Symbols. Do that refresh if SoD gets ready in the next 5s.
 actions.finish+=/nightblade,if=remains<cooldown.symbols_of_death.remains+10&cooldown.symbols_of_death.remains<=5&target.time_to_die-remains>cooldown.symbols_of_death.remains+5
 actions.finish+=/secret_technique,if=buff.symbols_of_death.up
@@ -84,8 +84,4 @@ actions.build+=/backstab
 Research Notes
 --------------
 
-Notes by Mystler:
-- After the last change to Sharpened Blades, I found it to be a loss to use at all.
-- Shuriken Tornado may need some more optimizations, especially in Multi-Target simulations.
-- Did quite a bit of refactoring and cleanup on the Sub APL. I also commented every line that I believe is not totally straightforward to read.
-- Fully replaced the old APL with the above BfA APL, state 2018-06-06.
+- After the last change to Sharpened Blades, I found it to be a loss to use at all. Commented the line.
