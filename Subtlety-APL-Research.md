@@ -12,8 +12,8 @@ actions.precombat+=/snapshot_stats
 # Used to define when to use stealth CDs or builders
 actions.precombat+=/variable,name=stealth_threshold,value=60+talent.vigor.enabled*35+talent.master_of_shadows.enabled*10
 actions.precombat+=/stealth
-actions.precombat+=/marked_for_death,precombat=1
-actions.precombat+=/shadow_blades
+actions.precombat+=/marked_for_death,precombat_seconds=15
+actions.precombat+=/shadow_blades,precombat_seconds=1
 actions.precombat+=/potion
 
 # Check CDs at first
