@@ -9,10 +9,10 @@ actions.precombat+=/food
 actions.precombat+=/snapshot_stats
 actions.precombat+=/stealth
 actions.precombat+=/potion
-actions.precombat+=/marked_for_death,if=raid_event.adds.in>40
-actions.precombat+=/roll_the_bones
-actions.precombat+=/slice_and_dice
-actions.precombat+=/adrenaline_rush
+actions.precombat+=/marked_for_death,precombat_seconds=5,if=raid_event.adds.in>40
+actions.precombat+=/roll_the_bones,precombat_seconds=2
+actions.precombat+=/slice_and_dice,precombat_seconds=2
+actions.precombat+=/adrenaline_rush,precombat_seconds=1
 
 # Executed every time the actor is available.
 # Reroll for 2+ buffs with Loaded Dice up. Otherwise reroll for 2+ or Grand Melee or Ruthless Precision.
