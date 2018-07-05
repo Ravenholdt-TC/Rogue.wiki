@@ -1,0 +1,76 @@
+Assassination APL for BfA
+-------------------------
+
+```
+# - first clean up
+# - optimized blindside
+# - optmized MA
+# - optimized EP
+# - optimized TB
+# - optimized for AoE
+
+# Executed before combat begins. Accepts non-harmful actions only.
+actions.precombat=flask
+actions.precombat+=/augmentation
+actions.precombat+=/food
+actions.precombat+=/snapshot_stats
+actions.precombat+=/apply_poison
+actions.precombat+=/stealth
+actions.precombat+=/potion
+actions.precombat+=/marked_for_death,if=raid_event.adds.in>15
+
+# Executed every time the actor is available.
+actions=variable,name=energy_regen_combined,value=energy.regen+poisoned_bleeds*(7)%2
+actions+=/call_action_list,name=cds
+actions+=/run_action_list,name=stealthed,if=stealthed.rogue
+actions+=/call_action_list,name=finish
+actions+=/call_action_list,name=build,if=combo_points.deficit>1|energy.deficit<=25+variable.energy_regen_combined|spell_targets.fan_of_knives>=2
+actions+=/arcane_pulse
+
+# Potion
+actions.cds=potion,if=buff.bloodlust.react|target.time_to_die<=60|debuff.vendetta.up&cooldown.vanish.remains<5
+
+# Racails
+actions.cds+=/blood_fury,if=debuff.vendetta.up
+actions.cds+=/berserking,if=debuff.vendetta.up
+actions.cds+=/arcane_torrent,if=!buff.envenom.up&energy.deficit>=15+variable.energy_regen_combined*gcd.remains*1.1
+actions.cds+=/lights_judgment,if=debuff.vendetta.up
+
+# Cooldowns
+actions.cds+=/marked_for_death,target_if=min:target.time_to_die,if=target.time_to_die<combo_points.deficit*1.5|(raid_event.adds.in>40&combo_points.deficit>=cp_max_spend)
+actions.cds+=/vendetta,if=dot.rupture.ticking
+
+# Vanish conditions:
+# Nightstalker
+actions.cds+=/vanish,if=talent.nightstalker.enabled&talent.exsanguinate.enabled&combo_points>=cp_max_spend&cooldown.exsanguinate.remains<1
+actions.cds+=/vanish,if=talent.nightstalker.enabled&!talent.exsanguinate.enabled&combo_points>=cp_max_spend&debuff.vendetta.up
+# Subterfuge
+actions.cds+=/vanish,if=talent.subterfuge.enabled&!stealthed.rogue&dot.garrote.refreshable&((spell_targets.fan_of_knives<=3&combo_points.deficit>=1+spell_targets.fan_of_knives)|(spell_targets.fan_of_knives>=4&combo_points.deficit>=4))
+# Master Assasin
+actions.cds+=/vanish,if=talent.master_assassin.enabled&!stealthed.all&master_assassin_remains<=0
+
+actions.cds+=/exsanguinate,if=(prev_gcd.1.rupture&dot.rupture.remains>4+4*cp_max_spend&!stealthed.rogue|dot.garrote.pmultiplier>1&!cooldown.vanish.up&buff.subterfuge.up)
+actions.cds+=/toxic_blade,if=dot.rupture.ticking
+actions.cds+=/rupture,if=talent.exsanguinate.enabled&((combo_points>=cp_max_spend&cooldown.exsanguinate.remains<1)|(!ticking&(time>10|combo_points>=2)))
+actions.cds+=/pool_resource,for_next=1
+actions.cds+=/garrote,cycle_targets=1,if=(!talent.subterfuge.enabled|!(cooldown.vanish.up&cooldown.vendetta.remains<=4))&combo_points.deficit>=1&refreshable&(pmultiplier<=1|remains<=tick_time)&(!exsanguinated|remains<=tick_time*2)&(target.time_to_die-remains>4&spell_targets.fan_of_knives<=1|target.time_to_die-remains>12)
+
+# Stealthed Actions
+actions.stealthed=garrote,cycle_targets=1,if=talent.subterfuge.enabled&refreshable&(!exsanguinated|remains<=tick_time*2)&target.time_to_die-remains>2
+actions.stealthed+=/garrote,cycle_targets=1,if=talent.subterfuge.enabled&remains<=10&pmultiplier<=1&!exsanguinated&target.time_to_die-remains>2
+actions.stealthed+=/rupture,if=talent.nightstalker.enabled&target.time_to_die-remains>6
+actions.stealthed+=/envenom,if=combo_points>=cp_max_spend
+actions.stealthed+=/garrote,if=!talent.subterfuge.enabled&target.time_to_die-remains>4
+actions.stealthed+=/mutilate
+
+# Finisher
+actions.finish=rupture,cycle_targets=1,if=combo_points>=4&refreshable&(pmultiplier<=1|remains<=tick_time)&(!exsanguinated|remains<=tick_time*2)&target.time_to_die-remains>4
+actions.finish+=/rupture,if=!talent.exsanguinate.enabled&combo_points>=3&!ticking&target.time_to_die>4
+actions.finish+=/crimson_tempest,if=refreshable&spell_targets.fan_of_knives>=2
+actions.finish+=/envenom,if=combo_points>=4+talent.deeper_stratagem.enabled&(debuff.vendetta.up|debuff.toxic_blade.up|energy.deficit<=25+variable.energy_regen_combined|spell_targets.fan_of_knives>=2)&(!talent.exsanguinate.enabled|cooldown.exsanguinate.remains>2)
+
+# Builder
+actions.build=fan_of_knives,if=buff.hidden_blades.stack>=19|spell_targets.fan_of_knives>=2
+actions.build+=/blindside,if=buff.blindside.up|!talent.venom_rush.enabled
+actions.build+=/mutilate
+```
