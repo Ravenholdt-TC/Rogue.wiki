@@ -30,7 +30,7 @@ actions+=/arcane_pulse
 # Potion
 actions.cds=potion,if=buff.bloodlust.react|target.time_to_die<=60|debuff.vendetta.up&cooldown.vanish.remains<5
 
-# Racails
+# Racials
 actions.cds+=/blood_fury,if=debuff.vendetta.up
 actions.cds+=/berserking,if=debuff.vendetta.up
 actions.cds+=/arcane_torrent,if=!buff.envenom.up&energy.deficit>=15+variable.energy_regen_combined*gcd.remains*1.1
@@ -40,33 +40,43 @@ actions.cds+=/lights_judgment,if=debuff.vendetta.up
 actions.cds+=/marked_for_death,target_if=min:target.time_to_die,if=target.time_to_die<combo_points.deficit*1.5|(raid_event.adds.in>40&combo_points.deficit>=cp_max_spend)
 actions.cds+=/vendetta,if=dot.rupture.ticking
 
-# Vanish conditions:
-# Nightstalker
+# Vanish with Nightstalker + Exsg: Maximum CP and Exsg ready for next GCD
 actions.cds+=/vanish,if=talent.nightstalker.enabled&talent.exsanguinate.enabled&combo_points>=cp_max_spend&cooldown.exsanguinate.remains<1
+# Vanish with Nightstalker + No Exsg: Maximum CP and Vendetta up
 actions.cds+=/vanish,if=talent.nightstalker.enabled&!talent.exsanguinate.enabled&combo_points>=cp_max_spend&debuff.vendetta.up
-# Subterfuge
-actions.cds+=/vanish,if=talent.subterfuge.enabled&!stealthed.rogue&dot.garrote.refreshable&((spell_targets.fan_of_knives<=3&combo_points.deficit>=1+spell_targets.fan_of_knives)|(spell_targets.fan_of_knives>=4&combo_points.deficit>=4))
-# Master Assasin
+# Vanish with Subterfuge: No stealth/subterfuge, Garrote Refreshable, enough space for incoming Garrote CP
+actions.cds+=/vanish,if=talent.subterfuge.enabled&!stealthed.rogue&dot.garrote.refreshable&(spell_targets.fan_of_knives<=3&combo_points.deficit>=1+spell_targets.fan_of_knives)|(spell_targets.fan_of_knives>=4&combo_points.deficit>=4)
+# Vanish with Master Assasin: No stealth and no active MA buff
 actions.cds+=/vanish,if=talent.master_assassin.enabled&!stealthed.all&master_assassin_remains<=0
 
+# Exsanguinate after a full duration Rupture or a snaphot Garrote during subterfuge
 actions.cds+=/exsanguinate,if=(prev_gcd.1.rupture&dot.rupture.remains>4+4*cp_max_spend&!stealthed.rogue|dot.garrote.pmultiplier>1&!cooldown.vanish.up&buff.subterfuge.up)
 actions.cds+=/toxic_blade,if=dot.rupture.ticking
+# Special Rupture setup for Exsg
 actions.cds+=/rupture,if=talent.exsanguinate.enabled&((combo_points>=cp_max_spend&cooldown.exsanguinate.remains<1)|(!ticking&(time>10|combo_points>=2)))
+# Garrote upkeep, listed here because it also has higher prio over stealthed list
 actions.cds+=/pool_resource,for_next=1
 actions.cds+=/garrote,cycle_targets=1,if=(!talent.subterfuge.enabled|!(cooldown.vanish.up&cooldown.vendetta.remains<=4))&combo_points.deficit>=1&refreshable&(pmultiplier<=1|remains<=tick_time)&(!exsanguinated|remains<=tick_time*2)&(target.time_to_die-remains>4&spell_targets.fan_of_knives<=1|target.time_to_die-remains>12)
 
 # Stealthed Actions
+# Subterfuge: Apply or Refresh buffed Garrotes
 actions.stealthed=garrote,cycle_targets=1,if=talent.subterfuge.enabled&refreshable&(!exsanguinated|remains<=tick_time*2)&target.time_to_die-remains>2
+# Subterfuge: Override normal Garrotes with snapshot versions if there's time
 actions.stealthed+=/garrote,cycle_targets=1,if=talent.subterfuge.enabled&remains<=10&pmultiplier<=1&!exsanguinated&target.time_to_die-remains>2
+# Nighstalker: Snapshot Rupture
 actions.stealthed+=/rupture,if=talent.nightstalker.enabled&target.time_to_die-remains>6
 actions.stealthed+=/envenom,if=combo_points>=cp_max_spend
 actions.stealthed+=/garrote,if=!talent.subterfuge.enabled&target.time_to_die-remains>4
 actions.stealthed+=/mutilate
 
 # Finisher
+# Keep up Rupture at 4+ on all targets (when living long enough and not snapshot)
 actions.finish=rupture,cycle_targets=1,if=combo_points>=4&refreshable&(pmultiplier<=1|remains<=tick_time)&(!exsanguinated|remains<=tick_time*2)&target.time_to_die-remains>4
+# Rupture at 3+ if not yet ticking on the primary target
 actions.finish+=/rupture,if=!talent.exsanguinate.enabled&combo_points>=3&!ticking&target.time_to_die>4
+# Crimson Tempest only on multiple targets and when dot is refreshable (independent of CP)
 actions.finish+=/crimson_tempest,if=refreshable&spell_targets.fan_of_knives>=2
+# Envenom at 4+ (5+ with DS) CP. Immediately on 2+ targets, with Vendetta, or with TB; otherwise wait for some energy. Also wait if Exsg combo is coming up.
 actions.finish+=/envenom,if=combo_points>=4+talent.deeper_stratagem.enabled&(debuff.vendetta.up|debuff.toxic_blade.up|energy.deficit<=25+variable.energy_regen_combined|spell_targets.fan_of_knives>=2)&(!talent.exsanguinate.enabled|cooldown.exsanguinate.remains>2)
 
 # Builder
