@@ -2,13 +2,6 @@ Assassination APL for BfA
 -------------------------
 
 ```
-# - first clean up
-# - optimized blindside
-# - optmized MA
-# - optimized EP
-# - optimized TB
-# - optimized for AoE
-
 # Executed before combat begins. Accepts non-harmful actions only.
 actions.precombat=flask
 actions.precombat+=/augmentation
