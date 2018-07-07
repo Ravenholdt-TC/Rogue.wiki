@@ -61,6 +61,8 @@ actions.stealth_cds+=/shadow_dance,if=target.time_to_die<cooldown.symbols_of_dea
 actions.stealthed=shadowstrike,if=buff.stealth.up
 # Finish at 4+ CP without DS, 5+ with DS, and 6 with DS after Vanish
 actions.stealthed+=/call_action_list,name=finish,if=combo_points.deficit<=1-(talent.deeper_stratagem.enabled&buff.vanish.up)
+# With Secret Technique keep up Find Weakness by cycling Shadowstrike on up to 2 targets with Deeper Stratagem and 3 without
+actions.stealthed+=/shadowstrike,cycle_targets=1,if=talent.secret_technique.enabled&talent.find_weakness.enabled&debuff.find_weakness.remains<1&spell_targets.shuriken_storm<=(3-talent.deeper_stratagem.enabled)&target.time_to_die-remains>6
 actions.stealthed+=/shuriken_storm,if=spell_targets.shuriken_storm>=3
 actions.stealthed+=/shadowstrike
 
