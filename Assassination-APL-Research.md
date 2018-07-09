@@ -10,7 +10,7 @@ actions.precombat+=/snapshot_stats
 actions.precombat+=/apply_poison
 actions.precombat+=/stealth
 actions.precombat+=/potion
-actions.precombat+=/marked_for_death,if=raid_event.adds.in>15
+actions.precombat+=/marked_for_death,precombat_seconds=5,if=raid_event.adds.in>15
 
 # Executed every time the actor is available.
 actions=variable,name=energy_regen_combined,value=energy.regen+poisoned_bleeds*7%(2*spell_haste)
