@@ -18,6 +18,7 @@ actions+=/call_action_list,name=cds
 actions+=/run_action_list,name=stealthed,if=stealthed.rogue
 actions+=/call_action_list,name=dot
 actions+=/call_action_list,name=direct
+actions+=/arcane_torrent,if=energy.deficit>=15+variable.energy_regen_combined
 actions+=/arcane_pulse
 
 # Potion
@@ -26,7 +27,6 @@ actions.cds=potion,if=buff.bloodlust.react|target.time_to_die<=60|debuff.vendett
 # Racials
 actions.cds+=/blood_fury,if=debuff.vendetta.up
 actions.cds+=/berserking,if=debuff.vendetta.up
-actions.cds+=/arcane_torrent,if=!buff.envenom.up&energy.deficit>=15+variable.energy_regen_combined*gcd.remains*1.1
 actions.cds+=/lights_judgment,if=debuff.vendetta.up
 
 # Cooldowns
@@ -39,8 +39,8 @@ actions.cds+=/vanish,if=talent.nightstalker.enabled&talent.exsanguinate.enabled&
 actions.cds+=/vanish,if=talent.nightstalker.enabled&!talent.exsanguinate.enabled&combo_points>=cp_max_spend&debuff.vendetta.up
 # Vanish with Subterfuge: No stealth/subterfuge, Garrote Refreshable, enough space for incoming Garrote CP
 actions.cds+=/vanish,if=talent.subterfuge.enabled&!stealthed.rogue&dot.garrote.refreshable&(spell_targets.fan_of_knives<=3&combo_points.deficit>=1+spell_targets.fan_of_knives|spell_targets.fan_of_knives>=4&combo_points.deficit>=4)
-# Vanish with Master Assasin: No stealth and no active MA buff
-actions.cds+=/vanish,if=talent.master_assassin.enabled&!stealthed.all&master_assassin_remains<=0
+# Vanish with Master Assasin: No stealth and no active MA buff, Rupture not in refresh range
+actions.cds+=/vanish,if=talent.master_assassin.enabled&!stealthed.all&master_assassin_remains<=0&!dot.rupture.refreshable
 
 # Exsanguinate after a full duration Rupture or a snaphot Garrote during subterfuge
 actions.cds+=/exsanguinate,if=prev_gcd.1.rupture&dot.rupture.remains>4+4*cp_max_spend&!stealthed.rogue|dot.garrote.pmultiplier>1&!cooldown.vanish.up&buff.subterfuge.up
