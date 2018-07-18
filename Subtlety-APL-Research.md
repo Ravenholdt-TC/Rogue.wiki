@@ -81,7 +81,7 @@ actions.finish+=/secret_technique,if=spell_targets.shuriken_storm>=2+talent.dark
 actions.finish+=/eviscerate
 
 # Builders
-actions.build=shuriken_storm,if=spell_targets.shuriken_storm>=2
+actions.build=shuriken_storm,if=spell_targets.shuriken_storm>=2|buff.the_dreadlords_deceit.stack>=29
 #actions.build+=/shuriken_toss,if=buff.sharpened_blades.stack>=39
 actions.build+=/gloomblade
 actions.build+=/backstab
