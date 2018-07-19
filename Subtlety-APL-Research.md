@@ -31,13 +31,12 @@ actions+=/call_action_list,name=build,if=energy.deficit<=variable.stealth_thresh
 # Lowest priority in all of the APL because it causes a GCD
 actions+=/arcane_torrent,if=energy.deficit>=15+energy.regen
 actions+=/arcane_pulse
+actions+=/lights_judgment
 
 # Cooldowns
 actions.cds=potion,if=buff.bloodlust.react|target.time_to_die<=60|(buff.vanish.up&(buff.shadow_blades.up|cooldown.shadow_blades.remains<=30))
 actions.cds+=/blood_fury,if=stealthed.rogue
 actions.cds+=/berserking,if=stealthed.rogue
-#actions.cds+=/arcane_torrent,if=energy.deficit>70
-actions.cds+=/lights_judgment,if=stealthed.rogue
 actions.cds+=/symbols_of_death,if=dot.nightblade.ticking
 actions.cds+=/marked_for_death,target_if=min:target.time_to_die,if=target.time_to_die<combo_points.deficit
 actions.cds+=/marked_for_death,if=raid_event.adds.in>30&!stealthed.all&combo_points.deficit>=cp_max_spend
@@ -70,7 +69,7 @@ actions.stealthed+=/shadowstrike
 # Finishers
 # Keep up Nightblade if it is about to run out. Do not use NB during Dance, if talented into Dark Shadow.
 actions.finish=nightblade,if=(!talent.dark_shadow.enabled|!buff.shadow_dance.up)&target.time_to_die-remains>6&remains<tick_time*2&(spell_targets.shuriken_storm<4|!buff.symbols_of_death.up)
-# Multidotting outside Dance on targets that will live for the duration of Nightblade with refresh during pandemic if you have less then 6 targets or play with Secret Technique.
+# Multidotting outside Dance on targets that will live for the duration of Nightblade with refresh during pandemic if you have less than 6 targets or play with Secret Technique.
 actions.finish+=/nightblade,cycle_targets=1,if=spell_targets.shuriken_storm>=2&(spell_targets.shuriken_storm<=5|talent.secret_technique.enabled)&!buff.shadow_dance.up&target.time_to_die>=(5+(2*combo_points))&refreshable
 # Refresh Nightblade early if it will expire during Symbols. Do that refresh if SoD gets ready in the next 5s.
 actions.finish+=/nightblade,if=remains<cooldown.symbols_of_death.remains+10&cooldown.symbols_of_death.remains<=5&target.time_to_die-remains>cooldown.symbols_of_death.remains+5
