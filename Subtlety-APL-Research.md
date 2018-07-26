@@ -90,3 +90,10 @@ Research Notes
 --------------
 
 - After the last change to Sharpened Blades, I found it to be a loss to use at all. Commented the line.
+- Looking into Secret Technique abuse of the clone delay. This looks promising so far: (add first line at the front and update first SecTec line with the second) 
+```
+# During Secret Technique with Dark Shadow, use Dance right before the clones hit (1s) if not already stealthed.
+actions=shadow_dance,off_gcd=1,if=talent.dark_shadow.enabled&talent.secret_technique.enabled&!stealthed.rogue&buff.secret_technique.up&gcd.remains<0.3
+[...]
+# Secret Technique during Symbols. With Dark Shadow use it with Shadow Dance up or at least one Dance charge ready.
+actions.finish+=/secret_technique,if=buff.symbols_of_death.up&(!talent.dark_shadow.enabled|buff.shadow_dance.remains>1.1|cooldown.shadow_dance.charges>=1)```
