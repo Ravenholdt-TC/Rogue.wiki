@@ -22,6 +22,18 @@ actions+=/arcane_torrent,if=energy.deficit>=15+variable.energy_regen_combined
 actions+=/arcane_pulse
 actions+=/lights_judgment
 
+# Stealthed Actions
+# Nighstalker, or Subt+Exsg on 1T: Snapshot Rupture; Also use Rupture over Envenom if it's not applied (Opener)
+actions.stealthed=rupture,if=combo_points>=4&(talent.nightstalker.enabled|talent.subterfuge.enabled&talent.exsanguinate.enabled&spell_targets.fan_of_knives<2|!ticking)&target.time_to_die-remains>6
+actions.stealthed+=/envenom,if=combo_points>=cp_max_spend
+# Subterfuge: Apply or Refresh with buffed Garrotes
+actions.stealthed+=/garrote,cycle_targets=1,if=talent.subterfuge.enabled&refreshable&(!exsanguinated|remains<=tick_time*2)&target.time_to_die-remains>2
+# Subterfuge: Override normal Garrotes with snapshot versions
+actions.stealthed+=/garrote,cycle_targets=1,if=talent.subterfuge.enabled&pmultiplier<=1&!exsanguinated&target.time_to_die-remains>2
+# Subterfuge + Exsg: Even override a snapshot Garrote right after Rupture before Exsanguination
+actions.stealthed+=/pool_resource,for_next=1
+actions.stealthed+=/garrote,if=talent.subterfuge.enabled&talent.exsanguinate.enabled&cooldown.exsanguinate.remains<1&prev_gcd.1.rupture
+
 # Potion
 actions.cds=potion,if=buff.bloodlust.react|target.time_to_die<=60|debuff.vendetta.up&cooldown.vanish.remains<5
 
@@ -45,18 +57,6 @@ actions.cds+=/vanish,if=talent.master_assassin.enabled&!stealthed.all&master_ass
 # Exsanguinate when both Rupture and Garrote are up for long enough
 actions.cds+=/exsanguinate,if=dot.rupture.remains>4+4*cp_max_spend&!dot.garrote.refreshable
 actions.cds+=/toxic_blade,if=dot.rupture.ticking
-
-# Stealthed Actions
-# Nighstalker, or Subt+Exsg on 1T: Snapshot Rupture; Also use Rupture over Envenom if it's not applied (Opener)
-actions.stealthed=rupture,if=combo_points>=4&(talent.nightstalker.enabled|talent.subterfuge.enabled&talent.exsanguinate.enabled&spell_targets.fan_of_knives<2|!ticking)&target.time_to_die-remains>6
-actions.stealthed+=/envenom,if=combo_points>=cp_max_spend
-# Subterfuge: Apply or Refresh with buffed Garrotes
-actions.stealthed+=/garrote,cycle_targets=1,if=talent.subterfuge.enabled&refreshable&(!exsanguinated|remains<=tick_time*2)&target.time_to_die-remains>2
-# Subterfuge: Override normal Garrotes with snapshot versions
-actions.stealthed+=/garrote,cycle_targets=1,if=talent.subterfuge.enabled&pmultiplier<=1&!exsanguinated&target.time_to_die-remains>2
-# Subterfuge + Exsg: Even override a snapshot Garrote right after Rupture before Exsanguination
-actions.stealthed+=/pool_resource,for_next=1
-actions.stealthed+=/garrote,if=talent.subterfuge.enabled&talent.exsanguinate.enabled&cooldown.exsanguinate.remains<1&prev_gcd.1.rupture
 
 # Damage over time abilities
 # Special Rupture setup for Exsg
