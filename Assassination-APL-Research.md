@@ -1,6 +1,3 @@
-Assassination APL for BfA
--------------------------
-
 ```
 # Executed before combat begins. Accepts non-harmful actions only.
 actions.precombat=flask
@@ -32,7 +29,7 @@ actions.stealthed+=/garrote,cycle_targets=1,if=talent.subterfuge.enabled&refresh
 actions.stealthed+=/garrote,cycle_targets=1,if=talent.subterfuge.enabled&pmultiplier<=1&!exsanguinated&target.time_to_die-remains>2
 # Subterfuge + Exsg: Even override a snapshot Garrote right after Rupture before Exsanguination
 actions.stealthed+=/pool_resource,for_next=1
-actions.stealthed+=/garrote,if=talent.subterfuge.enabled&talent.exsanguinate.enabled&cooldown.exsanguinate.remains<1&prev_gcd.1.rupture
+actions.stealthed+=/garrote,if=talent.subterfuge.enabled&talent.exsanguinate.enabled&cooldown.exsanguinate.remains<1&prev_gcd.1.rupture&dot.rupture.remains>5+4*cp_max_spend
 
 # Potion
 actions.cds=potion,if=buff.bloodlust.react|target.time_to_die<=60|debuff.vendetta.up&cooldown.vanish.remains<5
