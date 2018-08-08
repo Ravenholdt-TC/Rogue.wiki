@@ -77,8 +77,9 @@ actions.finish+=/secret_technique,if=spell_targets.shuriken_storm>=2+talent.dark
 actions.finish+=/eviscerate
 
 # Builders
-actions.build=shuriken_storm,if=spell_targets.shuriken_storm>=2|buff.the_dreadlords_deceit.stack>=29
-actions.build+=/shuriken_toss,if=azerite.sharpened_blades.rank>=3&buff.sharpened_blades.stack>=39
+# Shuriken Toss at 29+ Sharpened Blades stacks. 1T at Rank 1, up to 4 at Rank 2, up to 5 at Rank 3
+actions.build=shuriken_toss,if=buff.sharpened_blades.stack>=29&spell_targets.shuriken_storm<=1+3*azerite.sharpened_blades.rank=2+4*azerite.sharpened_blades.rank=3
+actions.build+=/shuriken_storm,if=spell_targets.shuriken_storm>=2|buff.the_dreadlords_deceit.stack>=29
 actions.build+=/gloomblade
 actions.build+=/backstab
 ```
@@ -86,4 +87,4 @@ actions.build+=/backstab
 Research Notes
 --------------
 
-- After the last change to Sharpened Blades, I found it to be a loss to use at all except at 3 ranks.
+Add here
