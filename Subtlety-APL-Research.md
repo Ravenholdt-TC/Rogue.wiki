@@ -33,9 +33,9 @@ actions+=/arcane_pulse
 actions+=/lights_judgment
 
 # Cooldowns
-actions.cds=potion,if=buff.bloodlust.react|target.time_to_die<=60|(buff.vanish.up&(buff.shadow_blades.up|cooldown.shadow_blades.remains<=30))
-actions.cds+=/blood_fury,if=stealthed.rogue
-actions.cds+=/berserking,if=stealthed.rogue
+actions.cds=potion,if=buff.bloodlust.react|target.time_to_die<=60|buff.symbols_of_death.up&(buff.shadow_blades.up|cooldown.shadow_blades.remains<=10)
+actions.cds+=/blood_fury,if=buff.symbols_of_death.up
+actions.cds+=/berserking,if=buff.symbols_of_death.up
 actions.cds+=/symbols_of_death,if=dot.nightblade.ticking
 # If adds are up, snipe the one with lowest TTD. Use when dying faster than CP deficit or not stealthed without any CP.
 actions.cds+=/marked_for_death,target_if=min:target.time_to_die,if=raid_event.adds.up&(target.time_to_die<combo_points.deficit|!stealthed.all&combo_points.deficit>=cp_max_spend)
