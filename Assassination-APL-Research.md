@@ -23,9 +23,8 @@ actions+=/arcane_pulse
 actions+=/lights_judgment
 
 # Stealthed Actions
-# Nighstalker, or Subt+Exsg on 1T: Snapshot Rupture; Also use Rupture over Envenom if it's not applied (Opener)
-actions.stealthed=rupture,if=combo_points>=4&(talent.nightstalker.enabled|talent.subterfuge.enabled&talent.exsanguinate.enabled&cooldown.exsanguinate.remains<=2&variable.single_target|!ticking)&target.time_to_die-remains>6
-actions.stealthed+=/envenom,if=combo_points>=cp_max_spend
+# Nighstalker, or Subt+Exsg on 1T: Snapshot Rupture
+actions.stealthed=rupture,if=combo_points>=4&(talent.nightstalker.enabled|talent.subterfuge.enabled&(talent.exsanguinate.enabled&cooldown.exsanguinate.remains<=2|!ticking)&variable.single_target)&target.time_to_die-remains>6
 # Subterfuge: Apply or Refresh with buffed Garrotes
 actions.stealthed+=/garrote,cycle_targets=1,if=talent.subterfuge.enabled&refreshable&target.time_to_die-remains>2
 # Subterfuge: Override normal Garrotes with snapshot versions
