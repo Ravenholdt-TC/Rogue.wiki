@@ -32,13 +32,13 @@ actions.stealthed+=/garrote,cycle_targets=1,if=talent.subterfuge.enabled&pmultip
 # Subterfuge + Shrouded Suffocation: Apply early Rupture that will be refreshed for pandemic
 actions.stealthed+=/rupture,if=talent.subterfuge.enabled&azerite.shrouded_suffocation.enabled&!dot.rupture.ticking
 # Subterfuge w/ Shrouded Suffocation: Reapply for bonus CP and extended snapshot duration
-actions.stealthed+=/garrote,cycle_targets=1,if=talent.subterfuge.enabled&azerite.shrouded_suffocation.enabled&target.time_to_die>remains
+actions.stealthed+=/garrote,cycle_targets=1,if=talent.subterfuge.enabled&azerite.shrouded_suffocation.enabled&target.time_to_die>remains&combo_points.deficit>1
 # Subterfuge + Exsg: Even override a snapshot Garrote right after Rupture before Exsanguination
 actions.stealthed+=/pool_resource,for_next=1
 actions.stealthed+=/garrote,if=talent.subterfuge.enabled&talent.exsanguinate.enabled&cooldown.exsanguinate.remains<1&prev_gcd.1.rupture&dot.rupture.remains>5+4*cp_max_spend
 
 # Potion
-actions.cds=potion,if=buff.bloodlust.react|debuff.vendetta.up&cooldown.vanish.remains<5
+actions.cds=potion,if=buff.bloodlust.react|debuff.vendetta.up
 
 # Racials
 actions.cds+=/blood_fury,if=debuff.vendetta.up
