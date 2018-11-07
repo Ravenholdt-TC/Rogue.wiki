@@ -18,12 +18,12 @@ actions+=/call_action_list,name=cds
 actions+=/run_action_list,name=stealthed,if=stealthed.all
 # Apply Nightblade at 2+ CP during the first 10 seconds, after that 4+ CP if it expires within the next GCD or is not up
 actions+=/nightblade,if=target.time_to_die>6&remains<gcd.max&combo_points>=4-(time<10)*2
-# Used to define when to use stealth CDs or builders
-actions+=/variable,name=stealth_threshold,value=25+talent.vigor.enabled*35+talent.master_of_shadows.enabled*25+talent.shadow_focus.enabled*20+talent.alacrity.enabled*10+15*(spell_targets.shuriken_storm>=3)
 # Only change rotation if we have priority_rotation set and multiple targets up.
 actions+=/variable,name=use_priority_rotation,value=priority_rotation&spell_targets.shuriken_storm>=2
-# Priority Rotation? Let's give a crap about energy. Yup, it can be that simple.
+# Priority Rotation? Let's give a crap about energy for the stealth CDs (builder still respect it). Yup, it can be that simple.
 actions+=/call_action_list,name=stealth_cds,if=variable.use_priority_rotation
+# Used to define when to use stealth CDs or builders
+actions+=/variable,name=stealth_threshold,value=25+talent.vigor.enabled*35+talent.master_of_shadows.enabled*25+talent.shadow_focus.enabled*20+talent.alacrity.enabled*10+15*(spell_targets.shuriken_storm>=3)
 # Consider using a Stealth CD when reaching the energy threshold and having space for at least 4 CP
 actions+=/call_action_list,name=stealth_cds,if=energy.deficit<=variable.stealth_threshold&combo_points.deficit>=4
 # With Dark Shadow, also use a Stealth CD when reaching the energy threshold and Secret Technique is ready.
