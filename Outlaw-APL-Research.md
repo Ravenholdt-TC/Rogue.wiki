@@ -121,8 +121,6 @@ actions.cds+=/marked_for_death,target_if=min:target.time_to_die,if=raid_event.ad
 actions.cds+=/marked_for_death,if=raid_event.adds.in>30-raid_event.adds.duration&!stealthed.rogue&combo_points.deficit>=cp_max_spend-1
 # Blade Flurry on 2+ enemies. With adds: Use if they stay for 8+ seconds or if your next charge will be ready in time for the next wave.
 actions.cds+=/blade_flurry,if=spell_targets>=2&!buff.blade_flurry.up&(!raid_event.adds.exists|raid_event.adds.remains>8|raid_event.adds.in>(2-cooldown.blade_flurry.charges_fractional)*25)
-# Blade Flurry also on ST with Keep Your Wits when enough time until new adds.
-actions.cds+=/blade_flurry,if=azerite.keep_your_wits_about_you.enabled&!buff.blade_flurry.up&raid_event.adds.in>25
 actions.cds+=/ghostly_strike,if=variable.blade_flurry_sync&combo_points.deficit>=1+buff.broadside.up
 actions.cds+=/killing_spree,if=variable.blade_flurry_sync&(energy.time_to_max>5|energy<15)
 actions.cds+=/blade_rush,if=variable.blade_flurry_sync&energy.time_to_max>1
