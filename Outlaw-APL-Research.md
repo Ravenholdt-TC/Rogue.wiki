@@ -66,6 +66,7 @@ actions.finish+=/between_the_eyes,if=azerite.ace_up_your_sleeve.enabled|azerite.
 actions.finish+=/dispatch
 
 # Builders
+# Use Pistol Shot if it won't cap combo points and the Oppotunity buff is up. Avoid using when Keep Your Wits stacks are high unless the Deadshot buff is also up.
 actions.build=pistol_shot,if=combo_points.deficit>=1+buff.broadside.up+talent.quick_draw.enabled&buff.opportunity.up&(buff.keep_your_wits_about_you.stack<25|buff.deadshot.up)
 actions.build+=/sinister_strike
 ```
