@@ -1,4 +1,4 @@
-```
+```yaml
 # Executed before combat begins. Accepts non-harmful actions only.
 actions.precombat=flask
 actions.precombat+=/augmentation
