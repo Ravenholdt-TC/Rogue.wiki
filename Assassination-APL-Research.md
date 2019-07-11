@@ -92,7 +92,7 @@ actions.essences+=/focused_azerite_beam,if=spell_targets.fan_of_knives>=2|raid_e
 actions.essences+=/purifying_blast,if=spell_targets.fan_of_knives>=2|raid_event.adds.in>60
 actions.essences+=/the_unbound_force
 actions.essences+=/ripple_in_space
-actions.essences+=/worldvein_resonance
+actions.essences+=/worldvein_resonance,if=buff.lifeblood.stack<3
 actions.essences+=/memory_of_lucid_dreams,if=energy<50
 
 # Damage over time abilities
