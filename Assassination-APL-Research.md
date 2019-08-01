@@ -94,7 +94,7 @@ actions.cds+=/use_item,effect_name=cyclotronic_blast,if=master_assassin_remains=
 actions.cds+=/use_items
 
 # Essences
-actions.essences=concentrated_flame
+actions.essences=concentrated_flame,if=energy.time_to_max>1&!debuff.vendetta.up&(!dot.concentrated_flame_burn.ticking&!action.concentrated_flame.in_flight|full_recharge_time<gcd.max)
 # Always use Blood with Vendetta up. Also use with TB up before a finisher (if talented) as long as it runs for 10s during Vendetta.
 actions.essences+=/blood_of_the_enemy,if=debuff.vendetta.up&(!talent.toxic_blade.enabled|debuff.toxic_blade.up&combo_points.deficit<=1|debuff.vendetta.remains<=10)|target.time_to_die<=10
 actions.essences+=/guardian_of_azeroth
