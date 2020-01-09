@@ -104,8 +104,9 @@ actions.essences+=/focused_azerite_beam,if=spell_targets.fan_of_knives>=2|raid_e
 actions.essences+=/purifying_blast,if=spell_targets.fan_of_knives>=2|raid_event.adds.in>60
 actions.essences+=/the_unbound_force,if=buff.reckless_force.up|buff.reckless_force_counter.stack<10
 actions.essences+=/ripple_in_space
-actions.essences+=/worldvein_resonance,if=buff.lifeblood.stack<3
+actions.essences+=/worldvein_resonance
 actions.essences+=/memory_of_lucid_dreams,if=energy<50&!cooldown.vendetta.up
+actions.essences+=/reaping_flames
 
 # Damage over time abilities
 # Limit Garrotes on non-primary targets for the priority rotation if 5+ bleeds are already up
