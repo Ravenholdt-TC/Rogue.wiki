@@ -23,6 +23,7 @@ actions+=/call_action_list,name=direct
 actions+=/arcane_torrent,if=energy.deficit>=15+variable.energy_regen_combined
 actions+=/arcane_pulse
 actions+=/lights_judgment
+actions+=/bag_of_tricks
 
 # Stealthed Actions
 # Nighstalker, or Subt+Exsg on 1T: Snapshot Rupture
