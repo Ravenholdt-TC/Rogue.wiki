@@ -38,6 +38,7 @@ actions+=/call_action_list,name=build,if=energy.deficit<=variable.stealth_thresh
 actions+=/arcane_torrent,if=energy.deficit>=15+energy.regen
 actions+=/arcane_pulse
 actions+=/lights_judgment
+actions+=/bag_of_tricks
 
 # Cooldowns
 # Use Dance off-gcd before the first Shuriken Storm from Tornado comes in.
