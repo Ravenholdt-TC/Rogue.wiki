@@ -40,6 +40,7 @@ actions+=/arcane_torrent,if=energy.deficit>=15+energy.regen
 actions+=/arcane_pulse
 actions+=/lights_judgment
 actions+=/bag_of_tricks
+actions+=/detection,if=equipped.echoing_void
 
 # Cooldowns
 actions.cds=call_action_list,name=essences,if=!stealthed.all
