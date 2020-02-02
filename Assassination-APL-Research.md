@@ -24,7 +24,7 @@ actions+=/arcane_torrent,if=energy.deficit>=15+variable.energy_regen_combined
 actions+=/arcane_pulse
 actions+=/lights_judgment
 actions+=/bag_of_tricks
-actions+=/detection,if=equipped.echoing_void
+actions+=/detection,if=equipped.echoing_void|equipped.echoing_void_oh
 
 # Stealthed Actions
 # Nighstalker, or Subt+Exsg on 1T: Snapshot Rupture
