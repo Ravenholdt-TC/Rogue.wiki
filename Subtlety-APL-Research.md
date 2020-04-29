@@ -45,7 +45,7 @@ actions+=/bag_of_tricks
 actions.cds=shadow_dance,use_off_gcd=1,if=!buff.shadow_dance.up&buff.shuriken_tornado.up&buff.shuriken_tornado.remains<=3.5
 # (Unless already up because we took Shadow Focus) use Symbols off-gcd before the first Shuriken Storm from Tornado comes in.
 actions.cds+=/symbols_of_death,use_off_gcd=1,if=buff.shuriken_tornado.up&buff.shuriken_tornado.remains<=3.5
-actions.cds+=/call_action_list,name=essences,if=!stealthed.all&dot.nightblade.ticking
+actions.cds+=/call_action_list,name=essences,if=!stealthed.all&dot.nightblade.ticking|essence.breath_of_the_dying.major&time>=2
 # Pool for Tornado pre-SoD with ShD ready when not running SF.
 actions.cds+=/pool_resource,for_next=1,if=!talent.shadow_focus.enabled
 # Use Tornado pre SoD when we have the energy whether from pooling without SF or just generally.
@@ -85,7 +85,11 @@ actions.essences+=/the_unbound_force,if=buff.reckless_force.up|buff.reckless_for
 actions.essences+=/ripple_in_space
 actions.essences+=/worldvein_resonance,if=cooldown.symbols_of_death.remains<5|target.time_to_die<18
 actions.essences+=/memory_of_lucid_dreams,if=energy<40&buff.symbols_of_death.up
-actions.essences+=/reaping_flames,if=target.health.pct>80|target.health.pct<=20|target.time_to_pct_20>30
+# Hold Reaping Flames for execute range or kill buffs, if possible. Always try to get the lowest cooldown based on available enemies.
+actions.essences+=/cycling_variable,name=reaping_delay,op=min,if=essence.breath_of_the_dying.major,value=target.time_to_die
+actions.essences+=/reaping_flames,target_if=target.time_to_die<1.5
+actions.essences+=/reaping_flames,target_if=(target.health.pct>80|target.health.pct<=20)&(active_enemies=1|variable.reaping_delay>29)
+actions.essences+=/reaping_flames,target_if=target.time_to_pct_20>30&(active_enemies=1|variable.reaping_delay>44)
 
 # Stealth Cooldowns
 # Helper Variable
