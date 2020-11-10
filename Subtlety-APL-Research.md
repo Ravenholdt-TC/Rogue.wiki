@@ -35,8 +35,8 @@ actions+=/call_action_list,name=finish,if=runeforge.deathly_shadows.equipped&dot
 actions+=/call_action_list,name=finish,if=combo_points=animacharged_cp
 # Finish at 4+ without DS, 5+ with DS (outside stealth)
 actions+=/call_action_list,name=finish,if=combo_points.deficit<=1|fight_remains<=1&combo_points>=3
-# With DS also finish at 4+ against exactly 4 targets (outside stealth)
-actions+=/call_action_list,name=finish,if=spell_targets.shuriken_storm=4&combo_points>=4
+# With DS also finish at 4+ against 4 targets (outside stealth)
+actions+=/call_action_list,name=finish,if=spell_targets.shuriken_storm>=4&combo_points>=4
 # Use a builder when reaching the energy threshold
 actions+=/call_action_list,name=build,if=energy.deficit<=variable.stealth_threshold
 # Lowest priority in all of the APL because it causes a GCD
@@ -48,7 +48,7 @@ actions+=/bag_of_tricks
 # Builders
 actions.build=shiv,if=!talent.nightstalker.enabled&runeforge.tiny_toxic_blade.equipped
 actions.build+=/shuriken_storm,if=spell_targets>=2+(talent.gloomblade.enabled&azerite.perforate.rank>=2&position_back)
-actions.build+=/serrated_bone_spike,if=cooldown.serrated_bone_spike.charges_fractional>=2.75
+actions.build+=/serrated_bone_spike,if=cooldown.serrated_bone_spike.charges_fractional>=2.75|soulbind.lead_by_example.enabled&!buff.lead_by_example.up
 actions.build+=/gloomblade
 actions.build+=/backstab
 
@@ -108,7 +108,7 @@ actions.essences+=/reaping_flames,target_if=target.time_to_die<1.5|((target.heal
 # Finishers
 actions.finish=slice_and_dice,if=spell_targets.shuriken_storm<6&!buff.shadow_dance.up&buff.slice_and_dice.remains<fight_remains&buff.slice_and_dice.remains<(1+combo_points)*1.8
 # Helper Variable for Rupture. Skip during Master Assassin or during Dance with Dark and no Nightstalker.
-actions.finish+=/variable,name=skip_rupture,value=master_assassin_remains>0|!talent.nightstalker.enabled&talent.dark_shadow.enabled&buff.shadow_dance.up|spell_targets.shuriken_storm>=6
+actions.finish+=/variable,name=skip_rupture,value=master_assassin_remains>0|!talent.nightstalker.enabled&talent.dark_shadow.enabled&buff.shadow_dance.up|spell_targets.shuriken_storm>=5
 # Keep up Rupture if it is about to run out.
 actions.finish+=/rupture,if=!variable.skip_rupture&target.time_to_die-remains>6&refreshable
 actions.finish+=/secret_technique
@@ -129,7 +129,7 @@ actions.stealth_cds+=/pool_resource,for_next=1,extra_amount=40,if=race.night_elf
 actions.stealth_cds+=/shadowmeld,if=energy>=40&energy.deficit>=10&!variable.shd_threshold&combo_points.deficit>1&debuff.find_weakness.remains<1
 # CP requirement: Dance at low CP by default.
 actions.stealth_cds+=/variable,name=shd_combo_points,value=combo_points.deficit>=4
-# CP requirement: Dance only before finishers if we have priority rotation.
+# CP requirement: Dance only before finishers if we have priority rotation at 4+ targets.
 actions.stealth_cds+=/variable,name=shd_combo_points,value=combo_points.deficit<=1,if=variable.use_priority_rotation&spell_targets.shuriken_storm>=4
 # Dance during Symbols or above threshold.
 actions.stealth_cds+=/shadow_dance,if=variable.shd_combo_points&(variable.shd_threshold|buff.symbols_of_death.remains>=1.2|spell_targets.shuriken_storm>=4&cooldown.symbols_of_death.remains>10)
@@ -142,7 +142,7 @@ actions.stealthed=shadowstrike,if=(buff.stealth.up|buff.vanish.up)
 # Finish at 3+ CP without DS / 4+ with DS with Shuriken Tornado buff up to avoid some CP waste situations.
 actions.stealthed+=/call_action_list,name=finish,if=buff.shuriken_tornado.up&combo_points.deficit<=2
 # Also safe to finish at 4+ CP with exactly 4 targets. (Same as outside stealth.)
-actions.stealthed+=/call_action_list,name=finish,if=spell_targets.shuriken_storm=4&combo_points>=4
+actions.stealthed+=/call_action_list,name=finish,if=spell_targets.shuriken_storm>=4&combo_points>=4
 # Finish at 4+ CP without DS, 5+ with DS, and 6 with DS after Vanish
 actions.stealthed+=/call_action_list,name=finish,if=combo_points.deficit<=1-(talent.deeper_stratagem.enabled&buff.vanish.up)
 actions.stealthed+=/shiv,if=talent.nightstalker.enabled&runeforge.tiny_toxic_blade.equipped
